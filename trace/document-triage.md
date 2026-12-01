@@ -21,7 +21,7 @@ to check your work.
 | --- | --- |
 | Intent | Brief prompt: "Time prior-authorization requests and appeals; flag expedited ones; alert at half the window." |
 | Requirement | 003-FR-016: System MUST alert the supervisor when half a window passes unassigned, and the on-call queue when expedited documents arrive outside business hours. |
-| Scenario | When an expedited appeal is received at 11:40pm on a Saturday, the supervisor is notified. |
+| Scenario | 003-US4-AS3: When an expedited appeal is received at 11:40pm on a Saturday, the supervisor is notified. |
 | Feature | An expedited weekend appeal's deadline starts immediately. |
 | Code | src/document-triage.js, clockedStartsAt set to receivedDate, expedited passed in or set if urgency is uncertain |
 | Evidence | 1 scenario (1 passed) |
