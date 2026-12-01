@@ -7,29 +7,29 @@ to check your work.
 
 | Link | What you found |
 | --- | --- |
-| Intent | |
-| Requirement | |
-| Scenario | |
-| Feature | |
-| Code | |
-| Evidence | |
-| Not proven by the evidence | |
+| Intent | Brief prompt: "Classify each document with a confidence score; auto-route confident ones, send the rest to people." |
+| Requirement | 003-FR-004: auto-route only non-Other documents at or above their type's threshold; the rest go to human review with a reason |
+| Scenario | 003-US1-AS1: claim forms at 0.96 and 0.72 against a 0.90 threshold |
+| Feature | features/document-triage.feature, "Confidence determines who routes a claim form" (0.96, 0.90 and 0.72) |
+| Code | src/document-triage.js, triageDocument: confidence < threshold sends the document to human-review |
+| Evidence | npm run test:bdd -- --tags @003-US1-AS1: 3 scenarios (3 passed) |
+| Not proven by the evidence | That a document sent to human review carries a reason, and that Operations can change a type's threshold (003-FR-005) |
 
 ## Trace 2
 
 | Link | What you found |
 | --- | --- |
-| Intent | |
-| Requirement | |
-| Scenario | |
-| Feature | |
-| Code | |
-| Evidence | |
-| Not proven by the evidence | |
+| Intent | Brief prompt: "Time prior-authorization requests and appeals; flag expedited ones; alert at half the window." |
+| Requirement | 003-FR-016: System MUST alert the supervisor when half a window passes unassigned, and the on-call queue when expedited documents arrive outside business hours. |
+| Scenario | 003-US4-AS3: When an expedited appeal is received at 11:40pm on a Saturday, the supervisor is notified. |
+| Feature | An expedited weekend appeal's deadline starts immediately. |
+| Code | src/document-triage.js, clockedStartsAt set to receivedDate, expedited passed in or set if urgency is uncertain |
+| Evidence | 1 scenario (1 passed) |
+| Not proven by the evidence | Does not prove whether or not the on-call queue was notified |
 
 ## Gaps
 
-- **Scenario with no automated evidence:**
-- **Why it matters:**
-- **Unconfirmed capability:**
-- **Who could confirm it:**
+- **Scenario with no automated evidence:** 003-FR-001-review
+- **Why it matters:** Without reliable receipt and page-count records, intake cannot prove every page was received or establish the correct start time for deadline clocks.
+- **Unconfirmed capability:** Intake records a tracking ID, original receipt timestamp (using the mailroom's date-received stamp for mail), and page count for every fax or scanned batch.
+- **Who could confirm it:** Engineering lead, Intake Platform.
