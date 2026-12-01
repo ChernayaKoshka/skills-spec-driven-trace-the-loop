@@ -29,7 +29,7 @@ to check your work.
 
 ## Gaps
 
-- **Scenario with no automated evidence:**
-- **Why it matters:**
-- **Unconfirmed capability:**
-- **Who could confirm it:**
+- **Scenario with no automated evidence:** 003-FR-001-review
+- **Why it matters:** Without reliable receipt and page-count records, intake cannot prove every page was received or establish the correct start time for deadline clocks.
+- **Unconfirmed capability:** Intake records a tracking ID, original receipt timestamp (using the mailroom's date-received stamp for mail), and page count for every fax or scanned batch.
+- **Who could confirm it:** Engineering lead, Intake Platform.
